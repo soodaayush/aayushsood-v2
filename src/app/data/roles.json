@@ -6,21 +6,15 @@
     "dates": "October 2026 to now"
   },
   {
-    "role": "Co-chair and Senior Design Director",
-    "org": "Waterloo Engineering Competition",
-    "dates": "July 2026 to now",
-    "href": "https://www.uwengcomp.ca/"
-  },
-  {
     "role": "SE 31 Representative",
     "org": "EngSoc",
     "href": "https://www.engsoc.uwaterloo.ca/",
     "dates": "September 2026 to now"
   },
   {
-    "role": "President's Award",
-    "org": "EngSoc",
-    "dates": "December 2026",
-    "href": "https://uwaterloo.ca/software-engineering/news/winner-engsoc-presidents-award-aayush-sood"
+    "role": "Co-chair and Senior Design Director",
+    "org": "Waterloo Engineering Competition",
+    "dates": "July 2026 to December 2026",
+    "href": "https://www.uwengcomp.ca/"
   }
 ]
