@@ -24,13 +24,6 @@ export default function Contact() {
         >
           linkedin
         </a>
-        <a
-          href="https://linktr.ee/aayushsood"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          linktree
-        </a>
       </p>
     </>
   );
