@@ -79,7 +79,7 @@ In June, during my final month of high school, I applied to be a director in uWa
 
 In particular, I was interested in the Waterloo Engineering Competition [(WEC)](https://www.uwengcomp.ca/), uWaterloo's flagship engineering competition. Run every second term, it brings together some of the brightest minds at uWaterloo to solve an engineering problem in six hours. Teams compete in one of six categories: Junior Design (for first and second years), Senior Design (for upper years), Consulting, Bio-Engineering, Programming, and Re-Engineering. The winners of each go on to the Ontario Engineering Competition [(OEC)](https://essco.ca/oec), and if they do well there, the Canadian Engineering Competition [(CEC)](https://cfes-fceg.ca/).
 
-I was selected as a director for Senior Design, which meant drafting the competition package, coordinating supplies, and designing the area where competitors would demo their creations. That alone would have been plenty for a first term. Then, when one of the co-chairs stepped down, I stepped up to fill the role alongside Lily and Marcus. I was no longer running one part of the competition, but helping run the entire thing. I had no idea what the time commitment looked like, but I said yes anyway.
+I was selected as a director for Senior Design, which meant drafting the competition package, coordinating supplies, and designing the area where competitors would demo their creations. That alone would have been plenty for a first term. Then, when one of the co-chairs stepped down, I stepped up to fill the role alongside the other co-chair. I was no longer running one part of the competition, but helping run the entire thing. I had no idea what the time commitment looked like, but I said yes anyway.
 
 The majority of my summer break went into finding sponsors, since we wanted more community partners involved in the competition. It was a slow grind, and doing it one email at a time was never going to work, so I built a mail-merge system to handle the outreach. By the end, we had contacted 992 companies, 940 of them from my own list. Only 34 wrote back, 12 of those to say no, and 3 ended up sponsoring us (roughly one sponsor for every 330 companies). The other 19 replies didn't lead anywhere. Was it worth it? For those three, absolutely.
 
@@ -115,7 +115,7 @@ In the end, we had 231 registered competitors, 16 directors, and 10 judges.
 
 _Receiving the President's Award, which comes with a mug!_
 
-In December, I received the Engineering Society President's Award for organizing WEC, and the Software Engineering program even [wrote about it](https://uwaterloo.ca/software-engineering/news/winner-engsoc-presidents-award-aayush-sood). I had spent most of the term juggling the competition with all the uncertainties of first-term life, never quite sure if I was doing either one well, so being recognized for it meant a lot. It has my name on it, but it belongs just as much to Lily, Marcus, and all of our directors.
+In December, I received the Engineering Society President's Award for organizing WEC, and the Software Engineering program even [wrote about it](https://uwaterloo.ca/software-engineering/news/winner-engsoc-presidents-award-aayush-sood). I had spent most of the term juggling the competition with all the uncertainties of first-term life, never quite sure if I was doing either one well, so being recognized for it meant a lot. It has my name on it, but it belongs just as much to my co-chair, our VP External, and all of our directors.
 
 # UWHPC
 
@@ -125,7 +125,7 @@ _The UWHPC logo_
 
 Before I began in September, I hung around a lot in the class of 2031 Discord servers, where I noticed a group of second-years running a brand-new design team: the uWaterloo High Performance Computing team, or [UWHPC](https://www.uwhpc.com/).
 
-Now, what exactly do they do? In simple words, they write code that runs very fast. Still vague? Some problems are so large that ordinary code would take far too long to solve them, so you have to think about the hardware itself and split the work into pieces that can run at the same time. One of the team's projects is a Variational Monte Carlo [simulation](https://github.com/UWHPC/variational-monte-carlo), which estimates the lowest energy of a group of electrons. Solving that exactly is close to impossible for most systems, so you make a guess, test it on a huge number of random electron positions, adjust it, and repeat until the energy stops dropping. It takes an enormous number of samples to get a good answer, which is why the code has to be fast.
+Now, what exactly do they do? In simple words, they write code that gets as much performance out of the hardware as possible. Still vague? Some problems are so large that ordinary code would take far too long to solve them, so you have to think about the hardware itself and split the work into pieces that can run at the same time. One of the team's projects is a Variational Monte Carlo [simulation](https://github.com/UWHPC/variational-monte-carlo), which estimates the lowest energy of a group of electrons. Solving that exactly is close to impossible for most systems, so you make a guess, test it on a huge number of random electron positions, adjust it, and repeat until the energy stops dropping. It takes an enormous number of samples to get a good answer, which is why the code has to be fast.
 
 I didn't have much of a background in writing high-performance C++, but I was eager to join, and in August, they launched their onboarding [challenge](https://docs.uwhpc.com/onboarding/problem-statement/).
 
@@ -137,7 +137,7 @@ _Heat spreading out from a hot square, courtesy of [UWHPC](https://docs.uwhpc.co
 
 Picture a metal plate divided into a grid, where every cell has its own temperature. At each step, a cell moves a little closer to the average of its neighbours, so the hot spots slowly spread out and fade. That's the heat equation, and the rule for updating each cell is called a stencil. The rule itself is simple. Applying it to an enormous grid, as fast as possible, is where it gets hard.
 
-Submissions are scored by how fast they run compared to the team's basic version: a score of 1 means you tied it, and 2 means yours is twice as fast. My first attempt scored about 0.3, meaning it was more than three times slower. The team leads gave me a lot of valuable advice on how to improve the code, and I eventually ended up with a score just over 2, meaning my code ran almost seven times faster than my first attempt.
+Submissions are scored by how fast they run compared to the team's basic version: a score of 1 means you tied it, and 2 means yours is twice as fast. My first attempt scored about 0.3, meaning it was more than three times slower. The team leads gave me a lot of valuable advice on how to improve the [code](https://github.com/UWHPC/onboarding-template/pull/4), and I eventually ended up with a score just over 2, meaning my code ran almost seven times faster than my first attempt.
 
 Two changes made the biggest difference: removing a check my code was making on every single cell, which added up to over a million checks per step, and splitting the grid across multiple CPU cores so different rows could update in parallel. I was then selected for an interview and became a core member of the team.
 
@@ -147,7 +147,7 @@ The project I'm currently working on is Maverick, which focuses on running graph
 
 ![Three of us working around laptops at an outdoor table at night during a hackathon](/assets/blog/1a/hackathon.webp)
 
-_Late-night hacking with friends at CommuniHacks_
+_Late-night hacking with friends at [CommuniHacks](https://www.communihacks.ca/)_
 
 1A was a lot. It was a transitional term where I met a ton of people, got humbled by the workload, and said yes to a few things before I knew what I was getting into. I'm glad I did, since those ended up being my favourite parts of the term.
 
