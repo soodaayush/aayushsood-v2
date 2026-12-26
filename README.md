@@ -1,6 +1,6 @@
 # Portfolio Website v2
 
-<img width="1920" height="1080" alt="Portfolio _ Aayush Sood" src="https://github.com/user-attachments/assets/b71e4d0d-9355-4aba-a294-e8334a103486" />
+<img width="1920" height="1080" alt="website" src="https://github.com/user-attachments/assets/79d63f20-6be0-412a-aaa0-59b3b724ece9" />
 
 ## Inspiration
 
