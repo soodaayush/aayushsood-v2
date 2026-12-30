@@ -67,7 +67,6 @@ function buildSearchIndex(posts) {
       search: [
         p.meta.title,
         p.meta.description,
-        ...(p.meta.tags ?? []),
         ...(p.meta.keywords ?? []),
       ]
         .join(" ")
