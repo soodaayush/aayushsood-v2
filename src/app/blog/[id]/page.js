@@ -1,61 +1,14 @@
-import { marked } from "marked";
 import { notFound } from "next/navigation";
 import { getPosts, getPostBySlug } from "../../../../utils/fetchPosts";
-import { getImageSize } from "../../../../utils/imageSize";
+import { renderPost } from "../../../../utils/renderPost";
 import { formatMonthYear } from "../../../../utils/formatDate";
 
 import BackToTopButton from "@/app/components/blog/backToTopButton";
 import TableOfContents from "@/app/components/blog/TableOfContents";
+import Confetti from "@/app/components/blog/confetti";
 import PostStats from "@/app/components/blog/postStats";
 
 import styles from "../../styles/blog/blogPost.module.css";
-
-function slugify(anyText) {
-  const text = (anyText ?? "").toString().replace(/\s+/g, " ").trim();
-  return text
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
-
-function getTocFromMarkdown(markdown) {
-  const lines = markdown.split(/\r?\n/);
-  const headings = [];
-  let inCodeBlock = false;
-
-  lines.forEach((line) => {
-    const trimmed = line.trim();
-    // Skip lines inside fenced code blocks so comments like "# foo" aren't treated as headings
-    if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
-      inCodeBlock = !inCodeBlock;
-      return;
-    }
-    if (inCodeBlock) return;
-
-    if (trimmed.startsWith("# ")) {
-      headings.push({
-        text: trimmed.slice(2).trim(),
-        depth: 1,
-        id: slugify(trimmed.slice(2).trim()),
-      });
-    } else if (trimmed.startsWith("## ")) {
-      headings.push({
-        text: trimmed.slice(3).trim(),
-        depth: 2,
-        id: slugify(trimmed.slice(3).trim()),
-      });
-    } else if (trimmed.startsWith("### ")) {
-      headings.push({
-        text: trimmed.slice(4).trim(),
-        depth: 3,
-        id: slugify(trimmed.slice(4).trim()),
-      });
-    }
-  });
-
-  return headings.filter((h) => h.depth >= 1 && h.depth <= 4);
-}
 
 function toIsoDate(date) {
   return new Date(date).toISOString();
@@ -112,41 +65,7 @@ export default async function BlogPostPage({ params }) {
   const post = getPostBySlug(id);
   if (!post) return notFound();
 
-  const toc = getTocFromMarkdown(post.content);
-
-  // Shift headings down one level (# -> h2, ## -> h3, ...) so the post title stays the page's only h1
-  let htmlContent = marked
-    .parse(post.content)
-    .replace(
-      /<(\/?)h([1-5])>/g,
-      (_, slash, level) => `<${slash}h${+level + 1}>`,
-    );
-  toc.forEach(({ id }) => {
-    htmlContent = htmlContent.replace(/<h([2-4])>/, `<h$1 id="${id}">`);
-  });
-  htmlContent = htmlContent.replace(
-    /<a /g,
-    '<a target="_blank" rel="noopener noreferrer" ',
-  );
-  // Every image gets its real size so the browser reserves the space (no jumping, and the contents
-  // list scrolls to the right place). Only a first image near the top loads straight away, at high
-  // priority; all the others load as you scroll.
-  let imageIndex = 0;
-  htmlContent = htmlContent.replace(
-    /<img ([^>]*?)src="([^"]+)"([^>]*?)>/g,
-    (_, before, src, after, offset) => {
-      const nearTop = imageIndex++ === 0 && offset < 1500;
-      const size = getImageSize(src);
-      const attrs = [
-        'decoding="async"',
-        nearTop ? 'fetchpriority="high"' : 'loading="lazy"',
-        size ? `width="${size.width}" height="${size.height}"` : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
-      return `<img ${attrs} ${before}src="${src}"${after}>`;
-    },
-  );
+  const { html, toc } = renderPost(post.content, post.slug);
 
   const articleStructuredData = {
     "@context": "https://schema.org",
@@ -184,6 +103,7 @@ export default async function BlogPostPage({ params }) {
           __html: JSON.stringify(articleStructuredData),
         }}
       />
+      {post.meta.confetti === true && <Confetti />}
       <article className={styles.post}>
         <h1 className={styles.title}>{post.meta.title}</h1>
         <p className={styles.date}>{formatMonthYear(post.meta.date)}</p>
@@ -194,7 +114,7 @@ export default async function BlogPostPage({ params }) {
         )}
         <div
           className={`blog-content ${styles.content}`}
-          dangerouslySetInnerHTML={{ __html: htmlContent }}
+          dangerouslySetInnerHTML={{ __html: html }}
         />
         <div className={styles.footer}>
           <BackToTopButton />

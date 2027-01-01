@@ -3,7 +3,7 @@ import path from "path";
 
 const publicDir = path.join(process.cwd(), "public");
 
-// Reads the width and height of a WebP file in /public from its header (no image library needed).
+// Reads the width and height of a WebP or GIF file in /public from its header (no image library needed).
 // Blog posts use this to give every <img> its real size, so the browser can reserve the space
 // before a lazy-loaded image arrives and the page never jumps.
 export function getImageSize(src) {
@@ -16,6 +16,9 @@ export function getImageSize(src) {
     fs.readSync(fd, buf, 0, 32, 0);
     fs.closeSync(fd);
 
+    if (buf.toString("ascii", 0, 4) === "GIF8") {
+      return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+    }
     if (buf.toString("ascii", 0, 4) !== "RIFF") return null;
     if (buf.toString("ascii", 8, 12) !== "WEBP") return null;
 
@@ -40,7 +43,7 @@ export function getImageSize(src) {
       };
     }
   } catch {
-    // Unreadable or missing file: the image just renders without reserved space
+    // Unreadable or missing file: renderPost.js fails the build
   }
   return null;
 }

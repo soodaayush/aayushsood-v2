@@ -48,7 +48,7 @@ src/app/
 content/posts/             # MDX blog posts (YAML frontmatter) — the single source of truth
 libs/                      # firebaseConfig
 hooks/                     # useAnonAuth (anonymous Firebase auth)
-utils/                     # fetchPosts (post loader + validation), formatDate ("August 2026"), ogImage (shared OG layout: dark tokens as constants, DM Sans and JetBrains Mono from `public/assets/fonts/*.woff`, which are OFL fonts taken from @fontsource; next/og needs static woff/ttf, not woff2)
+utils/                     # fetchPosts (post loader + validation), renderPost (Markdown to HTML + contents list), formatDate ("August 2026"), ogImage (shared OG layout: dark tokens as constants, DM Sans and JetBrains Mono from `public/assets/fonts/*.woff`, which are OFL fonts taken from @fontsource; next/og needs static woff/ttf, not woff2)
 ```
 
 ## Key Conventions
@@ -60,8 +60,8 @@ utils/                     # fetchPosts (post loader + validation), formatDate (
 - **Images**: every image is WebP (favicons and the apple-touch-icon stay PNG/ICO because browsers need them: an orange DM Sans 600 "a" on #0c0c0d, drawn natively at each size, apple-touch-icon without rounded corners; OG images are generated PNGs)
 - **Server Components** for pages/layouts; `"use client"` for anything with state, effects, or event handlers
 - Data lives in `src/app/data/*.json` — edit these to update site content
-- Blog posts are `.mdx` files in `content/posts/` with YAML frontmatter (`title`, `description`, `date`, `keywords`, `tags`, optional `updated` for `dateModified`). Dates are quoted human-readable strings (e.g. `"March 15, 2025"`) and converted to ISO for metadata
-- **Publishing a post**: add an `.mdx` file to `content/posts/` — the page, OG image, sitemap entry, RSS item and command palette entry are all derived from it. The build fails if `title`, `description` or `date` is missing or a date doesn't parse
+- Blog posts are `.mdx` files in `content/posts/` with YAML frontmatter (`title`, `description`, `date`, `keywords`, optional `updated` for `dateModified`, optional `confetti: true` for a one-time confetti burst when the post opens, skipped for reduced motion). Dates are quoted human-readable strings (e.g. `"March 15, 2025"`) and converted to ISO for metadata
+- **Publishing a post**: add an `.mdx` file to `content/posts/` — the page, OG image, sitemap entry, RSS item and command palette entry are all derived from it. The build fails if `title`, `description` or `date` is missing or a date doesn't parse, or if a post image is missing or not WebP/GIF. A future date does not hold a post back; keep unfinished posts on the `blog` branch until they should go live
 - **Client components get post summaries only** (`getPostSummaries()` — no `content`), passed as props from server components. Never import post content into a client component; it ships in every page's JS
 
 ## Scripts
@@ -75,9 +75,9 @@ npm run format     # Prettier (defaults, see .prettierrc.json); format:check onl
 
 ## Important Details
 
-- **Blog headings**: Markdown headings render one level down (`#` → `<h2>`, `##` → `<h3>`, …) so the post title is the page's only `<h1>`; `.blog-content h2–h5` styles in `globals.css` match the old sizes. IDs are injected server-side in `blog/[id]/page.js` via `.replace(/<h([2-4])>/, ...)` in document order. The TOC parser only picks up `#`–`###` and skips fenced code blocks; keep both in sync.
+- **Blog headings**: Markdown headings render one level down (`#` → `<h2>`, `##` → `<h3>`, …) so the post title is the page's only `<h1>`; `.blog-content h2–h5` styles in `globals.css` match the old sizes. `utils/renderPost.js` builds the HTML and the contents list from the same `marked` tokens, so their IDs always match (`#`–`###` get one; repeated headings get `-2`, `-3`). Only links that leave the site open a new tab.
 - **Headings / a11y**: one `<h1>` per page. The header brand and nav are styled spans, not headings; home has a visually hidden `<h1>`. New-tab links need `rel="noopener noreferrer"`
-- **Blog images**: `blog/[id]/page.js` gives every `<img>` its real `width`/`height` (read from the WebP header by `utils/imageSize.js`) and lazy-loads all but a first image near the top (`fetchpriority="high"`). The sizes reserve the space, so lazy loading never shifts the layout or the contents-list scroll positions. New post images must be WebP in `public/assets/blog/<slug>/`.
+- **Blog images**: `utils/renderPost.js` gives every `<img>` its real `width`/`height` (read from the WebP header by `utils/imageSize.js`) and lazy-loads all but a first image near the top (`fetchpriority="high"`). The sizes reserve the space, so lazy loading never shifts the layout or the contents-list scroll positions. New post images must be WebP in `public/assets/blog/<slug>/` (GIF only for animations).
 - **Counters**: `postStats.js` loads the like button and hit counter (Firebase, about 200 KB) once the browser is idle, not with the page.
 - **Theme colors**: Use the five tokens. Never hardcode colors in components; for tints use `color-mix(in srgb, var(--ink) 7%, transparent)`.
 - **Command palette**: Opens on `Ctrl+K` / `Cmd+K` only (the design has no search button). Only indexes Pages and Blog Posts. Loaded on demand; do not import it or `motion` from the layout or pages.
