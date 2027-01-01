@@ -5,6 +5,7 @@ import { formatMonthYear } from "../../../../utils/formatDate";
 
 import BackToTopButton from "@/app/components/blog/backToTopButton";
 import TableOfContents from "@/app/components/blog/TableOfContents";
+import Confetti from "@/app/components/blog/confetti";
 import PostStats from "@/app/components/blog/postStats";
 
 import styles from "../../styles/blog/blogPost.module.css";
@@ -102,6 +103,7 @@ export default async function BlogPostPage({ params }) {
           __html: JSON.stringify(articleStructuredData),
         }}
       />
+      {post.meta.confetti === true && <Confetti />}
       <article className={styles.post}>
         <h1 className={styles.title}>{post.meta.title}</h1>
         <p className={styles.date}>{formatMonthYear(post.meta.date)}</p>

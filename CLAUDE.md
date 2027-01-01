@@ -60,7 +60,7 @@ utils/                     # fetchPosts (post loader + validation), renderPost (
 - **Images**: every image is WebP (favicons and the apple-touch-icon stay PNG/ICO because browsers need them: an orange DM Sans 600 "a" on #0c0c0d, drawn natively at each size, apple-touch-icon without rounded corners; OG images are generated PNGs)
 - **Server Components** for pages/layouts; `"use client"` for anything with state, effects, or event handlers
 - Data lives in `src/app/data/*.json` — edit these to update site content
-- Blog posts are `.mdx` files in `content/posts/` with YAML frontmatter (`title`, `description`, `date`, `keywords`, optional `updated` for `dateModified`). Dates are quoted human-readable strings (e.g. `"March 15, 2025"`) and converted to ISO for metadata
+- Blog posts are `.mdx` files in `content/posts/` with YAML frontmatter (`title`, `description`, `date`, `keywords`, optional `updated` for `dateModified`, optional `confetti: true` for a one-time confetti burst when the post opens, skipped for reduced motion). Dates are quoted human-readable strings (e.g. `"March 15, 2025"`) and converted to ISO for metadata
 - **Publishing a post**: add an `.mdx` file to `content/posts/` — the page, OG image, sitemap entry, RSS item and command palette entry are all derived from it. The build fails if `title`, `description` or `date` is missing or a date doesn't parse, or if a post image is missing or not WebP/GIF. A future date does not hold a post back; keep unfinished posts on the `blog` branch until they should go live
 - **Client components get post summaries only** (`getPostSummaries()` — no `content`), passed as props from server components. Never import post content into a client component; it ships in every page's JS
 
